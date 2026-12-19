@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>MATHVERSE - Digital Math World</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#070b18;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 15px;text-align:center;background:#101831;border-bottom:1px solid #263d70}
+.logo{font-size:30px;font-weight:900;color:#4de1ff;text-shadow:0 0 18px #168cff}
+header p{color:#aab8d5;margin-top:7px}
+.hero{padding:55px 20px;text-align:center;background:radial-gradient(circle at top,#263b82,#111a3b 45%,#070b18 85%)}
+.hero h1{font-size:36px;margin-bottom:15px}
+.hero h1 span{color:#53dfff}
+.hero p{color:#d2dcf4;line-height:1.8}
+.tag{display:inline-block;margin-bottom:18px;padding:8px 15px;border:1px solid #4b7cff;border-radius:30px;color:#75e4ff}
+.container{max-width:850px;margin:auto;padding:20px}
+.section-title{color:#64dfff;margin:20px 0}
+.card{background:linear-gradient(135deg,#172343,#10152b);border:1px solid #2c416d;border-radius:18px;padding:22px;margin-bottom:20px;box-shadow:0 8px 25px #0005}
+.card h2{color:#65ddff;margin-bottom:15px}
+.card p{color:#c5d2ee;line-height:1.7}
+input{width:100%;padding:14px;margin-top:12px;border:1px solid #405783;border-radius:10px;background:#080f23;color:white;font-size:17px}
+button{background:linear-gradient(90deg,#168cff,#8956f6);color:white;padding:13px 20px;border:0;border-radius:10px;font-size:16px;margin-top:13px;cursor:pointer}
+button:active{transform:scale(.97)}
+.result{color:#68f5bd;font-size:17px;margin-top:15px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature{text-align:center;padding:20px 8px;border-radius:15px;background:#182443;border:1px solid #314773}
+.feature span{font-size:30px}
+.feature h3{color:#71dcff;margin-top:10px;font-size:15px}
+footer{text-align:center;padding:30px 15px;color:#91a2c5;border-top:1px solid #263d70;line-height:2}
+@media(max-width:400px){.hero h1{font-size:29px}.logo{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">∞ MATHVERSE</div>
+  <p>Explore • Learn • Discover</p>
+</header>
+
+<section class="hero">
+  <div class="tag">🚀 NEXT GENERATION MATH</div>
+  <h1>Welcome to <span>MATHVERSE</span></h1>
+  <p>गणिताच्या अद्भुत विश्वात तुमचं स्वागत आहे!<br>आता गणित शिका एका नवीन पद्धतीने.</p>
+</section>
+
+<main class="container">
+  <h2 class="section-title">✨ Explore Your Universe</h2>
+  <div class="grid">
+    <div class="feature"><span>🧮</span><h3>Calculator</h3></div>
+    <div class="feature"><span>🧠</span><h3>Math Quiz</h3></div>
+    <div class="feature"><span>📐</span><h3>Geometry</h3></div>
+    <div class="feature"><span>🏆</span><h3>Challenges</h3></div>
+  </div>
+
+  <h2 class="section-title">🧮 Smart Calculator</h2>
+  <section class="card">
+    <h2>बेरीज कॅल्क्युलेटर</h2>
+    <p>दोन संख्या टाका आणि उत्तर मिळवा.</p>
+    <input type="number" id="n1" placeholder="पहिली संख्या">
+    <input type="number" id="n2" placeholder="दुसरी संख्या">
+    <button onclick="calculate()">Calculate</button>
+    <div class="result" id="answer" aria-live="polite"></div>
+  </section>
+
+  <h2 class="section-title">🧠 Brain Challenge</h2>
+  <section class="card">
+    <h2>Math Quiz Game</h2>
+    <p id="question">15 × 4 = ?</p>
+    <input type="number" id="quizAnswer" placeholder="तुझं उत्तर लिही">
+    <button onclick="checkAnswer()">Submit Answer</button>
+    <button onclick="newQuestion()">Next Question</button>
+    <div class="result" id="quizResult" aria-live="polite"></div>
+    <p id="score" style="margin-top:12px">🏆 Score: 0</p>
+  </section>
+
+  <h2 class="section-title">📐 Geometry World</h2>
+  <section class="card">
+    <h2>गणिती ज्ञान</h2>
+    <p>त्रिकोणाच्या तीन कोनांची बेरीज किती असते?</p>
+    <button onclick="geometry()">उत्तर पाहा</button>
+    <div class="result" id="geometryAnswer" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>🌟 Our Mission</h2>
+    <p>प्रत्येक विद्यार्थ्याला गणित सोपं, मजेदार आणि रंजक पद्धतीने शिकवणे हे MATHVERSE चे ध्येय आहे. Learn Today, Lead Tomorrow!</p>
+  </section>
+</main>
+
+<footer>
+  <h2 style="color:#54dcff">∞ MATHVERSE</h2>
+  Digital Mathematics Universe<br>
+  © 2026 MATHVERSE | Made with Creativity
+</footer>
+
+<script>
+function calculate(){
+  const a=document.getElementById("n1").value;
+  const b=document.getElementById("n2").value;
+  const output=document.getElementById("answer");
+  if(a===""||b===""){output.textContent="कृपया दोन्ही संख्या टाका!";return;}
+  output.textContent="🎯 उत्तर = "+(Number(a)+Number(b));
+}
+let x=15,y=4,points=0,answered=false;
+function checkAnswer(){
+  const ans=document.getElementById("quizAnswer").value;
+  const result=document.getElementById("quizResult");
+  if(ans===""){result.textContent="आधी उत्तर लिही!";return;}
+  if(answered){result.textContent="पुढचा प्रश्न घे!";return;}
+  if(Number(ans)===x*y){
+    points++;
+    result.textContent="🎉 शाब्बास! बरोबर उत्तर!";
+  }else{
+    result.textContent="😊 पुन्हा प्रयत्न कर! योग्य उत्तर: "+(x*y);
+  }
+  answered=true;
+  document.getElementById("score").textContent="🏆 Score: "+points;
+}
+function newQuestion(){
+  x=Math.floor(Math.random()*15)+2;
+  y=Math.floor(Math.random()*10)+2;
+  answered=false;
+  document.getElementById("question").textContent=x+" × "+y+" = ?";
+  document.getElementById("quizAnswer").value="";
+  document.getElementById("quizResult").textContent="";
+}
+function geometry(){
+  document.getElementById("geometryAnswer").textContent="🎯 उत्तर: 180° (अंश)";
+}
+</script>
+</body>
+</html>
